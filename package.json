@@ -1,0 +1,13 @@
+{
+  "name": "issue-management-system",
+  "version": "1.0.0",
+  "description": "Issue tracker with in-memory storage, enforced status workflow, and a web UI. Zero runtime dependencies.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

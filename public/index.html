@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issue Management System</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>🐛</text></svg>">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <h1>Issue Management System</h1>
+    <p class="sub">In-memory tracker &middot; OPEN &rarr; IN_PROGRESS &rarr; CLOSED</p>
+  </div>
+</header>
+
+<main class="wrap grid">
+  <section class="panel" aria-labelledby="create-h">
+    <h2 id="create-h">Create issue</h2>
+    <form id="create-form" novalidate>
+      <label for="c-title">Title <span class="req">*</span></label>
+      <input id="c-title" name="title" maxlength="120" placeholder="Short summary of the problem" autocomplete="off">
+      <p class="field-error" data-error-for="title"></p>
+
+      <label for="c-description">Description</label>
+      <textarea id="c-description" name="description" rows="4" placeholder="Steps to reproduce, context, links…"></textarea>
+      <p class="field-error" data-error-for="description"></p>
+
+      <label for="c-assignee">Assignee <span class="req">*</span></label>
+      <select id="c-assignee" name="assigneeId"></select>
+      <p class="field-error" data-error-for="assigneeId"></p>
+
+      <p class="hint">New issues always start as <span class="badge OPEN">OPEN</span></p>
+      <button type="submit" class="primary">Create issue</button>
+    </form>
+
+    <div class="stats" id="stats" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="list-h">
+    <div class="list-head">
+      <h2 id="list-h">Issues</h2>
+      <div class="filters">
+        <label class="inline">
+          <span>Assignee</span>
+          <select id="f-assignee"><option value="">All assignees</option></select>
+        </label>
+        <label class="inline">
+          <span>Status</span>
+          <select id="f-status">
+            <option value="">All statuses</option>
+            <option value="OPEN">OPEN</option>
+            <option value="IN_PROGRESS">IN_PROGRESS</option>
+            <option value="CLOSED">CLOSED</option>
+          </select>
+        </label>
+        <button type="button" id="f-clear" class="ghost">Clear</button>
+      </div>
+    </div>
+    <p class="result-line" id="result-line" aria-live="polite"></p>
+    <div id="issue-list" class="issues"></div>
+  </section>
+</main>
+
+<dialog id="edit-dialog">
+  <form id="edit-form" method="dialog" novalidate>
+    <h2>Edit <span id="edit-id" class="mono"></span></h2>
+
+    <label for="e-title">Title</label>
+    <input id="e-title" name="title" maxlength="120">
+    <p class="field-error" data-error-for="title"></p>
+
+    <label for="e-description">Description</label>
+    <textarea id="e-description" name="description" rows="5"></textarea>
+    <p class="field-error" data-error-for="description"></p>
+
+    <label for="e-assignee">Assignee</label>
+    <select id="e-assignee" name="assigneeId"></select>
+    <p class="field-error" data-error-for="assigneeId"></p>
+
+    <label for="e-status">Status</label>
+    <select id="e-status" name="status"></select>
+    <p class="hint" id="e-status-hint"></p>
+    <p class="field-error" data-error-for="status"></p>
+
+    <div class="dialog-actions">
+      <button type="button" class="ghost" id="edit-cancel">Cancel</button>
+      <button type="submit" class="primary">Save changes</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>
